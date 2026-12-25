@@ -1,6 +1,11 @@
-# homebrew-awake
+<p><a href="https://github.com/dancumberland/awake"><picture>
+  <source media="(max-width: 600px)" srcset="assets/awake-phone.svg">
+  <img src="assets/awake.svg" width="840" alt="Awake.  A laptop in a dark room at 2:14 in the morning, with the sun up on its screen.  Its keys spell awake, space, 1, and return.  The screen says your Mac stays awake for an hour.">
+</picture></a></p>
 
-Homebrew tap for [awake](https://github.com/dancumberland/awake): timed, password-free awake sessions with optional idle-lock prevention and lid-close sleep suppression.
+This is where Homebrew gets [Awake](https://github.com/dancumberland/awake), a free command that keeps your Mac awake for as long as you choose.  Homebrew is a program that installs other programs.  If you don't have it, [install Awake with one line](https://github.com/dancumberland/awake#install-it) instead.
+
+## Install Awake
 
 ```sh
 brew tap dancumberland/awake
@@ -8,7 +13,9 @@ brew trust dancumberland/awake
 brew install awake
 ```
 
-To update an existing installation:
+Then type `awake 1`, leave the lid open, and your Mac stays awake for an hour.  [Awake's page](https://github.com/dancumberland/awake#four-ways-to-use-it) shows the other ways to use it.
+
+## Update it
 
 ```sh
 brew update
@@ -16,16 +23,21 @@ brew upgrade awake
 awake --version
 ```
 
-Version 4.1.0 bundles the optional one-time setup for password-free lid mode:
+If you've run `awake setup` to use your Mac with the lid closed, updating Awake doesn't change the helper that the setup added.  To update the helper, too, type `awake uninstall-helper`, and then `awake setup`.
+
+In version 3, `awake 1` also kept your Mac awake with the lid closed.  Now you add the word `lid` for that.
+
+## Remove it
+
+Type `awake off` first.  If you ran `awake setup`, type `awake uninstall-helper` next.  Then remove Awake:
 
 ```sh
-awake setup          # Enter your Mac password once, if not already configured
-awake helper-status  # Check the installed helper
-awake 1 unlock lid   # Future runs do not ask for a password
+brew uninstall awake
 ```
 
-Setup grants only bounded fixed-helper start, stop, and status operations for your account, with a root recovery job. It is optional and is not run by `brew install` or `brew upgrade`. Existing configured helpers are retained. Remove the helper first with `awake uninstall-helper` before uninstalling the package.
+[Passwords and safety](https://github.com/dancumberland/awake/blob/master/docs/passwords-and-safety.md) explains what Awake changes on your Mac.
 
-Normal `awake 1` and `awake 1 unlock` remain password-free without setup. If upgrading from v3, add `lid` to retain its old default sleep-suppression behavior.
-
-See the [usage and recovery documentation](https://github.com/dancumberland/awake#usage) before relying on closed-lid GUI work.
+<p><a href="https://dancumberland.com"><picture>
+  <source media="(max-width: 600px)" srcset="assets/footer-phone.svg">
+  <img src="assets/footer.svg" width="840" alt="Made by Dan Cumberland.  See more at dancumberland.com.">
+</picture></a></p>
