@@ -1,8 +1,8 @@
 class Awake < Formula
-  desc "Keep your Mac awake with optional idle-lock and lid-close prevention"
+  desc "Keep your Mac awake for as long as you choose, even with the lid closed"
   homepage "https://github.com/dancumberland/awake"
-  url "https://github.com/dancumberland/awake/archive/refs/tags/v4.1.0.tar.gz"
-  sha256 "6c2afd78b91eb02e8334e4e754f6d81294da62f7cf8f9f8c58b03f3bbbc6177c"
+  url "https://github.com/dancumberland/awake/archive/refs/tags/v5.0.0.tar.gz"
+  sha256 "9c6c1974c8679913257411ef17bf64d74633e09fda8b69c327cb1a020837fa67"
   license "MIT"
 
   def install
@@ -12,11 +12,23 @@ class Awake < Formula
 
   def caveats
     <<~EOS
-      Optional password-free lid setup: awake setup
-      This requires one admin authentication and is never run automatically.
-      Before uninstalling this package, remove a configured helper with:
+      Type awake 1, and your Mac stays awake for an hour, even with the lid closed.
+      Plug it in to save the battery, and keep it out of a bag, because it can get hot.
+
+      To type your Mac password just once, instead of each time, run:
+        awake setup
+
+      In version 4, your Mac went to sleep if you closed the lid during awake 1.
+      To have it do that now, type:
+        awake 1 open
+
+      If you ran awake setup in version 4, replace the helper it added:
+        awake off
         awake uninstall-helper
-      Package removal alone does not remove the separate root helper or grant.
+        awake setup
+
+      If you've run awake setup, undo it before you remove Awake, because Homebrew can't:
+        awake uninstall-helper
     EOS
   end
 
